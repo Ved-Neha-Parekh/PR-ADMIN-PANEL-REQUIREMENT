@@ -1,0 +1,78 @@
+<%- include("../partials/pageHeader") %>
+    <div class="main-wrapper">
+
+        <div class="page-wrapper" style="margin-left: 0;">
+            <div class="page-breadcrumb">
+                <div class="row">
+                    <div class="col-12 d-flex no-block align-items-center">
+                        <h4 class="page-title">User Profile</h4>
+                        <div class="ms-auto text-end">
+                            <a href="/logout" class="btn btn-danger text-white">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 offset-md-3">
+
+                        <div class="card">
+                            <div class="card-body text-center">
+
+                                <div class="m-t-30">
+                                    <img src="<%= user.profileImg %>" class="rounded-circle" width="150"
+                                        alt="Profile Pic" />
+
+                                    <h4 class="card-title m-t-10">
+                                        <%= user.name %>
+                                    </h4>
+                                    <p class="fs-5 text-dark fst-italic">
+                                        <%= user.bio %>
+                                    </p>
+                                    <h6 class="card-subtitle">@<%= user.username %>
+                                    </h6>
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <div class="card-body">
+                                <small class="text-muted">Email address </small>
+                                <h6>
+                                    <%= user.email %>
+                                </h6>
+
+                                <small class="text-muted p-t-30 db">Date Of Birth</small>
+                                <h6>
+                                    <%= user.dob %>
+                                </h6>
+
+                                <small class="text-muted p-t-30 db">Role</small>
+                                <h6>
+                                    <%= user.role %>
+                                </h6>
+
+                                <small class="text-muted p-t-30 db">Terms Accepted</small>
+                                <h6>
+                                    <% if(user.terms) { %>
+                                        <span class="badge bg-success">Yes</span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger">No</span>
+                                            <% } %>
+                                </h6>
+
+                                <div class="d-grid gap-2 mt-4">
+                                    <a class="btn btn-info text-white" href="/editProfilePage">Edit Profile</a>
+                                    <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+<%- include("../partials/pageFooter") %>

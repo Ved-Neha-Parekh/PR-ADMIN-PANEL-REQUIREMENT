@@ -1,0 +1,60 @@
+<script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+<!-- Bootstrap tether Core JavaScript -->
+<script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ============================================================== -->
+<!-- IZI TOAST CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+<!-- ============================================================== -->
+
+<!-- ============================================================== -->
+<!-- This page plugin js -->
+<!-- ============================================================== -->
+<script>
+    $(".preloader").fadeOut();
+    // ==============================================================
+    // Login and Recover Password
+    // ==============================================================
+    $("#to-recover").on("click", function () {
+        $("#loginform").slideUp();
+        $("#recoverform").fadeIn();
+    });
+    $("#to-login").click(function () {
+        $("#recoverform").hide();
+        $("#loginform").fadeIn();
+    });
+</script>
+
+<script>
+    const successMsg = "<%= (typeof success !== 'undefined' && success.length > 0) ? success[0] : '' %>";
+    const errorMsg = "<%= (typeof error !== 'undefined' && error.length > 0) ? error[0] : '' %>";
+
+    // IziToast Configuration
+        iziToast.settings({
+            timeout: 3000,
+            resetOnHover: true,
+            position: 'topCenter',
+            transitionIn: 'flipInX',
+            transitionOut: 'flipOutX',
+        });
+
+        // Show Success Message
+        if (successMsg && successMsg !== '') {
+            iziToast.success({
+                title: 'Success',
+                message: successMsg
+            });
+        }
+
+        // Show Error Message
+        if (errorMsg && errorMsg !== '') {
+            iziToast.error({
+                title: 'Error',
+                message: errorMsg
+            });
+        }
+</script>
+</body>
+
+</html>
